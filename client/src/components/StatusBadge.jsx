@@ -8,12 +8,12 @@ const LABELS = {
 };
 
 const ICONS = {
-  PENDING: "⏳",
-  IN_PROGRESS: "🚀",
-  COMPLETED: "🏆",
-  CANNOT_COMPLETE: "⚠️",
-  CANCELLED: "✖️",
-  EXPIRED: "⌛",
+  PENDING: "📝",
+  IN_PROGRESS: "💪",
+  COMPLETED: "🎉",
+  CANNOT_COMPLETE: "🤔",
+  CANCELLED: "🚫",
+  EXPIRED: "⏰",
 };
 
 export default function StatusBadge({ status }) {

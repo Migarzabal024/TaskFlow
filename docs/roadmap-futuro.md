@@ -1,4 +1,4 @@
-# FamilyTask — Ideas para futuras mejoras
+# FamilyTASK — Ideas para futuras mejoras
 
 Estado al 2026-10-06: MVP cerrado (Phases 0-11), tema oscuro azul/violeta aplicado, README documentado.
 

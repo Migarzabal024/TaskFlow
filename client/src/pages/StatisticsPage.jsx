@@ -33,9 +33,9 @@ export default function StatisticsPage() {
 
   return (
     <div className="stack">
-      <h1>Estadísticas</h1>
+      <h1>Estadísticas 📊</h1>
       <div className="card">
-        <p className="text-muted">Total de tareas: {stats.total}</p>
+        <p style={{ margin: 0, fontWeight: 700 }}>🏠 Total de tareas de la familia: {stats.total}</p>
       </div>
       <div className="grid-stats">
         {Object.entries(stats.counts).map(([status, count]) => (
@@ -49,15 +49,12 @@ export default function StatisticsPage() {
         <h3 className="section-title">Resumen visual</h3>
         {Object.entries(stats.counts).map(([status, count]) => (
           <div key={status}>
-            <div className="text-sm" style={{ display: "flex", justifyContent: "space-between" }}>
+            <div className="text-sm" style={{ display: "flex", justifyContent: "space-between", fontWeight: 700 }}>
               <span>{LABELS[status] ?? status}</span>
               <span>{count}</span>
             </div>
-            <div style={{ background: "var(--color-bg)", borderRadius: 999, height: 8, overflow: "hidden" }}>
-              <div
-                className={`badge-${status}`}
-                style={{ width: `${(count / max) * 100}%`, height: "100%" }}
-              />
+            <div className="bar-track">
+              <div className={`bar bar-${status}`} style={{ width: `${(count / max) * 100}%` }} />
             </div>
           </div>
         ))}

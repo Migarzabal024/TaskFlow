@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import * as familyService from "../../services/familyService";
 import ErrorAlert from "../../components/ErrorAlert";
+import { LogoMark } from "../../components/Logo";
 
 export default function CreateFamilyPage() {
   const { refreshFamily } = useAuth();
@@ -34,6 +35,7 @@ export default function CreateFamilyPage() {
     <div className="auth-screen">
       <div className="auth-card">
         <div className="auth-card__brand">
+          <LogoMark size={64} />
           <h1>Creá tu familia</h1>
           <p className="text-muted">
             Vas a ser el líder: podrás crear tareas, asignarlas e invitar al resto de la familia.

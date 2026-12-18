@@ -3,6 +3,7 @@ import { useAuth } from "../hooks/useAuth";
 import * as familyService from "../services/familyService";
 import Spinner from "../components/Spinner";
 import ErrorAlert from "../components/ErrorAlert";
+import Avatar from "../components/Avatar";
 
 export default function FamilyMembersPage() {
   const { isLeader, user } = useAuth();
@@ -44,19 +45,22 @@ export default function FamilyMembersPage() {
 
   return (
     <div className="stack">
-      <h1>Integrantes</h1>
+      <h1>La familia 👨‍👩‍👧‍👦</h1>
       <ErrorAlert message={error} />
       <div className="stack">
         {members.map((m) => (
           <div className="card task-row" key={m.id}>
-            <div>
+            <div className="member-row" style={{ minWidth: 0 }}>
+              <Avatar name={m.name} size="lg" />
+              <div style={{ minWidth: 0 }}>
               <strong>{m.name}</strong>
               {m.userId === user.id && <span className="text-muted text-sm"> (vos)</span>}
-              <p className="text-sm text-muted">{m.email}</p>
+              <p className="text-sm text-muted" style={{ margin: 0, overflowWrap: "anywhere" }}>{m.email}</p>
+              </div>
             </div>
             <div style={{ textAlign: "right" }}>
-              <span className="badge" style={{ background: "var(--color-surface-alt)" }}>
-                {m.role === "LEADER" ? "Líder" : "Integrante"}
+              <span className={`badge ${m.role === "LEADER" ? "badge-MEDIUM" : "badge-IN_PROGRESS"}`}>
+                {m.role === "LEADER" ? "👑 Líder" : "🙂 Integrante"}
               </span>
               {isLeader && m.role !== "LEADER" && (
                 <div style={{ marginTop: 8 }}>

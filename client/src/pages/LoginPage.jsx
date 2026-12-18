@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { loginSchema } from "../features/auth/authSchemas";
 import ErrorAlert from "../components/ErrorAlert";
+import { Brand } from "../components/Logo";
 
 export default function LoginPage() {
   const { login, sessionExpired, clearSessionExpired } = useAuth();
@@ -34,7 +35,9 @@ export default function LoginPage() {
     <div className="auth-screen">
       <div className="auth-card">
         <div className="auth-card__brand">
-          <h1>FamilyTask</h1>
+          <h1 aria-label="FamilyTASK">
+            <Brand size="lg" />
+          </h1>
           <p className="text-muted">Iniciá sesión para seguir con tus tareas.</p>
         </div>
         <form className="form card" onSubmit={handleSubmit(onSubmit)} noValidate>

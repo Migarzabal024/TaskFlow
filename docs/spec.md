@@ -1,15 +1,15 @@
-# FamilyTask — MASTER IMPLEMENTATION SPECIFICATION FOR CLAUDE CODE
+# FamilyTASK — MASTER IMPLEMENTATION SPECIFICATION FOR CLAUDE CODE
 Version: 1.0
 Date: 2026-10-06
 
 ## 1. PURPOSE
 
-Build FamilyTask, a responsive mobile-first web application for managing household tasks.
+Build FamilyTASK, a responsive mobile-first web application for managing household tasks.
 
 Core flow:
 PLAN → ASSIGN → EXECUTE → COMMUNICATE → SUPERVISE
 
-FamilyTask allows one family leader to create and assign household tasks to family members, track execution, communicate inside each task, receive notifications, inspect history, and view basic statistics.
+FamilyTASK allows one family leader to create and assign household tasks to family members, track execution, communicate inside each task, receive notifications, inspect history, and view basic statistics.
 
 This document is the authoritative implementation brief. Do not invent product behavior that contradicts it.
 

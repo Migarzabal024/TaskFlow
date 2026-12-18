@@ -27,7 +27,7 @@ export default function App() {
   const { loading } = useAuth();
 
   if (loading) {
-    return <Spinner label="Cargando FamilyTask..." />;
+    return <Spinner label="Cargando FamilyTASK..." />;
   }
 
   return (
