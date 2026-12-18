@@ -37,6 +37,18 @@ La app tiene una estética **familiar y divertida** ("heladera familiar"): color
 
 ---
 
+## Probar la demo sin instalar nada
+
+`client/` tiene un build "demo" que mete **la app entera en una página estática**: el backend real (`backend/src`: rutas, middlewares, validaciones y services) corre dentro del navegador sobre [PGlite](https://pglite.dev/), un Postgres compilado a WebAssembly, con los mismos datos de ejemplo del seed. En la pantalla de login aparecen botones para entrar como Ana (líder), Juan o Sofía, y uno para reiniciar los datos.
+
+```bash
+cd client
+npm run build:demo     # genera client/dist-demo
+npm run preview:demo   # la sirve en http://localhost:4174
+```
+
+Los datos quedan guardados en el navegador (IndexedDB). Las piezas que dependen de Node (Express, JWT, `pg`, `crypto`) se cambian por equivalentes de navegador en `client/src/demo/` y `client/vite.demo.config.js`; el build normal de la app no incluye nada de esto.
+
 ## Requisitos previos
 
 Necesitás tener instalado en tu computadora:

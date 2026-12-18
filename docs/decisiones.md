@@ -162,3 +162,11 @@ Drizzle no depende de un motor binario externo: usa el driver `pg` (node-postgre
 - Animaciones suaves que se desactivan con `prefers-reduced-motion`.
 
 **Lo que no se hizo a propósito:** puntos, premios o rankings. La spec deja la gamificación fuera del MVP, así que la diversión es sólo visual.
+
+## 16. Demo que corre entera en el navegador
+
+**Pedido:** poder probar la app dentro de Claude, sin servidor.
+
+**Qué se implementó:** un build aparte (`npm run build:demo`, config en `client/vite.demo.config.js`) que empaqueta el **backend real** junto con el frontend. Las rutas y controladores se ejecutan con un mini-router compatible con `express.Router` (`client/src/demo/shims/express.js`) y responden a través de un adapter de axios (`client/src/demo/server.js`); la base es PGlite (Postgres en WebAssembly) con la misma migración y el mismo seed (`backend/src/db/seed.js` ahora exporta `seed()` y sigue funcionando por consola). Así la demo respeta exactamente las mismas reglas de negocio y permisos que producción.
+
+**Cambios que también benefician a la app normal:** `window.confirm` se reemplazó por un cuadro de confirmación propio (`components/ConfirmDialog.jsx`), porque los navegadores lo bloquean dentro de iframes y además desentonaba con la estética.

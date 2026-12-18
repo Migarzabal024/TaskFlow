@@ -4,6 +4,7 @@ import * as familyService from "../services/familyService";
 import Spinner from "../components/Spinner";
 import ErrorAlert from "../components/ErrorAlert";
 import Avatar from "../components/Avatar";
+import { askConfirm } from "../components/ConfirmDialog";
 
 export default function FamilyMembersPage() {
   const { isLeader, user } = useAuth();
@@ -28,7 +29,7 @@ export default function FamilyMembersPage() {
   }, [load]);
 
   async function handleRemove(member) {
-    if (!window.confirm(`¿Quitar a ${member.name} de la familia?`)) return;
+    if (!(await askConfirm(`¿Quitar a ${member.name} de la familia?`, { confirmLabel: "Sí, quitar" }))) return;
     setError("");
     setRemovingId(member.id);
     try {

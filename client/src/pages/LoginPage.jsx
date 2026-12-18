@@ -6,6 +6,9 @@ import { useAuth } from "../hooks/useAuth";
 import { loginSchema } from "../features/auth/authSchemas";
 import ErrorAlert from "../components/ErrorAlert";
 import { Brand } from "../components/Logo";
+import { lazy, Suspense } from "react";
+
+const DemoLogins = import.meta.env.VITE_DEMO === "1" ? lazy(() => import("../demo/DemoLogins")) : null;
 
 export default function LoginPage() {
   const { login, sessionExpired, clearSessionExpired } = useAuth();
@@ -40,6 +43,11 @@ export default function LoginPage() {
           </h1>
           <p className="text-muted">Iniciá sesión para seguir con tus tareas.</p>
         </div>
+        {DemoLogins && (
+          <Suspense fallback={null}>
+            <DemoLogins />
+          </Suspense>
+        )}
         <form className="form card" onSubmit={handleSubmit(onSubmit)} noValidate>
           {sessionExpired && !serverError && (
             <div className="alert alert-info" role="status">

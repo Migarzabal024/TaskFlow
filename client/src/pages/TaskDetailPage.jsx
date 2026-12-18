@@ -9,6 +9,7 @@ import ErrorAlert from "../components/ErrorAlert";
 import Spinner from "../components/Spinner";
 import EmptyState from "../components/EmptyState";
 import { formatDueDateTime, formatDateTimeFull } from "../utils/format";
+import { askConfirm } from "../components/ConfirmDialog";
 
 const HISTORY_ACTION_LABELS = {
   CREATED: "creó la tarea",
@@ -124,7 +125,7 @@ export default function TaskDetailPage() {
   }
 
   async function handleCancelTask() {
-    if (!window.confirm("¿Cancelar esta tarea? Esta acción no se puede deshacer.")) return;
+    if (!(await askConfirm("¿Cancelar esta tarea? Esta acción no se puede deshacer.", { confirmLabel: "Sí, cancelar" }))) return;
     await runAction(task.id, () => taskService.cancelTask(task.id));
   }
 

@@ -11,8 +11,18 @@ export function setToken(token) {
   else localStorage.removeItem(TOKEN_KEY);
 }
 
+const isDemo = import.meta.env.VITE_DEMO === "1";
+
 const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000/api",
+  // Modo demo (npm run build:demo): el backend real corre dentro del
+  // navegador y responde a través de este adapter, sin servidor.
+  ...(isDemo
+    ? {
+        baseURL: "/api",
+        adapter: async (config) => (await import("../demo/server.js")).demoAdapter(config),
+      }
+    : {}),
 });
 
 apiClient.interceptors.request.use((config) => {

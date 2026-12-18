@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./hooks/useAuth";
 import Spinner from "./components/Spinner";
 import OfflineBanner from "./components/OfflineBanner";
+import ConfirmHost from "./components/ConfirmDialog";
 import { RequireFamily, RequireGuest, RequireLeader, RequireOnboarding } from "./app/RouteGuards";
 import AppLayout from "./layouts/AppLayout";
 
@@ -33,6 +34,7 @@ export default function App() {
   return (
     <>
       <OfflineBanner />
+      <ConfirmHost />
       <Routes>
         <Route path="/" element={<LandingPage />} />
 
