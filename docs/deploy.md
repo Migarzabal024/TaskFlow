@@ -1,4 +1,4 @@
-# Desplegar FamilyTask a producción (Vercel + Supabase)
+# Desplegar FamilyTASK a producción (Vercel + Supabase)
 
 Esta guía deja la app accesible desde internet (no solo en `localhost`), para que toda la familia pueda entrar desde su celular — **100% gratis y sin pedir tarjeta de crédito en ningún paso**.
 

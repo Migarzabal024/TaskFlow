@@ -10,12 +10,12 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
-        name: 'FamilyTask',
-        short_name: 'FamilyTask',
+        name: 'FamilyTASK',
+        short_name: 'FamilyTASK',
         lang: 'es',
         description: 'Organizá, asigná y seguí las tareas del hogar con toda tu familia.',
-        theme_color: '#f86624',
-        background_color: '#fff8ec',
+        theme_color: '#ff6b57',
+        background_color: '#fff7ec',
         display: 'standalone',
         start_url: '/',
         icons: [
@@ -27,7 +27,7 @@ export default defineConfig({
       workbox: {
         // Shell de la app cacheado para carga offline; las llamadas a la API
         // (otro origen) nunca se cachean, siempre van a red.
-        globPatterns: ['**/*.{js,css,html,svg,png}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallbackDenylist: [/^\/api/],
       },
     }),

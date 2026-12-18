@@ -6,6 +6,7 @@ import ErrorAlert from "../../components/ErrorAlert";
 import EmptyState from "../../components/EmptyState";
 import Spinner from "../../components/Spinner";
 import { formatDateTimeFull } from "../../utils/format";
+import { LogoMark } from "../../components/Logo";
 
 export default function InvitationPage() {
   const { refreshFamily } = useAuth();
@@ -61,6 +62,7 @@ export default function InvitationPage() {
     <div className="auth-screen">
       <div className="auth-card">
         <div className="auth-card__brand">
+          <LogoMark size={64} />
           <h1>Tu invitación</h1>
           <p className="text-muted">Estas son las invitaciones pendientes para tu email.</p>
         </div>

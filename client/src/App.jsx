@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./hooks/useAuth";
 import Spinner from "./components/Spinner";
 import OfflineBanner from "./components/OfflineBanner";
+import ConfirmHost from "./components/ConfirmDialog";
 import { RequireFamily, RequireGuest, RequireLeader, RequireOnboarding } from "./app/RouteGuards";
 import AppLayout from "./layouts/AppLayout";
 
@@ -27,12 +28,13 @@ export default function App() {
   const { loading } = useAuth();
 
   if (loading) {
-    return <Spinner label="Cargando FamilyTask..." />;
+    return <Spinner label="Cargando FamilyTASK..." />;
   }
 
   return (
     <>
       <OfflineBanner />
+      <ConfirmHost />
       <Routes>
         <Route path="/" element={<LandingPage />} />
 

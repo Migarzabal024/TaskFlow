@@ -11,7 +11,9 @@ const {
 } = require("./schema");
 
 // Datos de desarrollo ficticios. Nunca usar datos personales reales.
-async function main() {
+// `seed` se exporta para reutilizarlo en la demo que corre en el navegador
+// (client/src/demo); por consola se sigue usando con `npm run db:seed`.
+async function seed() {
   console.log("Sembrando datos de desarrollo...");
 
   const passwordHash = await bcrypt.hash("Password123!", 10);
@@ -206,11 +208,15 @@ async function main() {
   console.log(`  Lider: ${leader.email}`);
   console.log(`  Miembros: ${memberOne.email}, ${memberTwo.email}`);
   console.log(`  Password de todos los usuarios demo: Password123!`);
-
-  await pool.end();
 }
 
-main().catch((err) => {
-  console.error("Error al sembrar datos:", err);
-  process.exit(1);
-});
+module.exports = { seed };
+
+if (require.main === module) {
+  seed()
+    .then(() => pool.end())
+    .catch((err) => {
+      console.error("Error al sembrar datos:", err);
+      process.exit(1);
+    });
+}

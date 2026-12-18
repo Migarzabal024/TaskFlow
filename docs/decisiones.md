@@ -146,3 +146,27 @@ Drizzle no depende de un motor binario externo: usa el driver `pg` (node-postgre
 - **Pantallas en blanco:** se revisaron los `return null` de guarda (cuando `loading` ya terminó pero el dato esperado no llegó) y se reemplazaron por un `ErrorAlert` con mensaje, para que ningún camino de error deje la pantalla vacía.
 
 **Motivo:** cubre los requisitos explícitos de las secciones 18-20 con la implementación más simple disponible (eventos del navegador y de Axios en vez de librerías adicionales de manejo de estado de red), y agrega PWA como mejora de bajo costo coherente con "mobile-first".
+
+## 15. Rediseño visual: estética "heladera familiar" y marca FamilyTASK
+
+**Pedido:** una estética más familiar y divertida, que sea práctica de entender para toda la familia, con el nombre **FamilyTASK**.
+
+**Qué se implementó (sólo frontend, sin cambios de API ni de reglas de negocio):**
+- Nueva paleta de "imanes de heladera" (coral, sol, menta, cielo, uva, rosa) sobre papel crema punteado; modo oscuro "Noche en casa" en índigo con acentos cálidos. Todo en variables CSS de `global.css`.
+- Tipografía redondeada (Fredoka + Nunito) instalada con `@fontsource` (sólo el subset latino) para que funcione offline con la PWA.
+- Logo propio (casita con un tilde en la ventana) en `components/Logo.jsx`, también usado como favicon, íconos de la PWA y spinner de carga (la casita "salta").
+- Avatares con iniciales y un color estable por nombre (`components/Avatar.jsx`) en la lista de integrantes y en cada tarea asignada.
+- Inicio con la "Pizarra de hoy": saludo según la hora, mensaje de ánimo y barra con el avance de las tareas del día.
+- Nav inferior flotante con el destino activo resaltado; contador de avisos sin leer en la nav.
+- Estados y prioridades con íconos y colores propios, pero **con los mismos nombres** en filtros, formularios y etiquetas, para no confundir.
+- Animaciones suaves que se desactivan con `prefers-reduced-motion`.
+
+**Lo que no se hizo a propósito:** puntos, premios o rankings. La spec deja la gamificación fuera del MVP, así que la diversión es sólo visual.
+
+## 16. Demo que corre entera en el navegador
+
+**Pedido:** poder probar la app dentro de Claude, sin servidor.
+
+**Qué se implementó:** un build aparte (`npm run build:demo`, config en `client/vite.demo.config.js`) que empaqueta el **backend real** junto con el frontend. Las rutas y controladores se ejecutan con un mini-router compatible con `express.Router` (`client/src/demo/shims/express.js`) y responden a través de un adapter de axios (`client/src/demo/server.js`); la base es PGlite (Postgres en WebAssembly) con la misma migración y el mismo seed (`backend/src/db/seed.js` ahora exporta `seed()` y sigue funcionando por consola). Así la demo respeta exactamente las mismas reglas de negocio y permisos que producción.
+
+**Cambios que también benefician a la app normal:** `window.confirm` se reemplazó por un cuadro de confirmación propio (`components/ConfirmDialog.jsx`), porque los navegadores lo bloquean dentro de iframes y además desentonaba con la estética.

@@ -83,7 +83,7 @@ export default function FamilyInvitePage() {
                 <strong>{inv.email}</strong>
                 <p className="text-sm text-muted">Vence {formatDateTimeFull(inv.expiresAt)}</p>
               </div>
-              <span className="badge" style={{ background: "var(--color-surface-alt)" }}>
+              <span className="badge">
                 {STATUS_LABELS[inv.status] ?? inv.status}
               </span>
             </div>

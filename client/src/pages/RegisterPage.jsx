@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { registerSchema } from "../features/auth/authSchemas";
 import ErrorAlert from "../components/ErrorAlert";
+import { Brand } from "../components/Logo";
 
 export default function RegisterPage() {
   const { register: registerUser } = useAuth();
@@ -30,7 +31,9 @@ export default function RegisterPage() {
     <div className="auth-screen">
       <div className="auth-card">
         <div className="auth-card__brand">
-          <h1>FamilyTask</h1>
+          <h1 aria-label="FamilyTASK">
+            <Brand size="lg" />
+          </h1>
           <p className="text-muted">Creá tu cuenta para empezar a organizar las tareas del hogar.</p>
         </div>
         <form className="form card" onSubmit={handleSubmit(onSubmit)} noValidate>

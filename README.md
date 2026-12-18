@@ -1,4 +1,4 @@
-# FamilyTask (TaskFlow)
+# 🏠 FamilyTASK
 
 Aplicación web mobile-first para la gestión de tareas del hogar. Un líder (o líderes) de familia crea y asigna tareas a los integrantes, hace seguimiento de su ejecución, se comunica dentro de cada tarea, recibe notificaciones y consulta historial y estadísticas básicas.
 
@@ -7,16 +7,16 @@ Flujo core: **PLAN → ASSIGN → EXECUTE → COMMUNICATE → SUPERVISE**
 La especificación completa (reglas de negocio, modelo de datos, API, fases de desarrollo, criterios de aceptación) vive en [`docs/spec.md`](./docs/spec.md) y es la fuente de verdad del alcance del MVP.
 
 <p>
-  <img src="docs/screenshots/dashboard-light.png" width="200" alt="Dashboard, modo brillante" />
-  <img src="docs/screenshots/task-detail-light.png" width="200" alt="Detalle de tarea, modo brillante" />
-  <img src="docs/screenshots/task-detail-dark.png" width="200" alt="Detalle de tarea, modo poco saturado" />
+  <img src="docs/screenshots/dashboard-light.png" width="200" alt="Inicio, modo claro" />
+  <img src="docs/screenshots/task-detail-light.png" width="200" alt="Detalle de tarea, modo claro" />
+  <img src="docs/screenshots/task-detail-dark.png" width="200" alt="Detalle de tarea, modo oscuro" />
 </p>
 <p>
-  <img src="docs/screenshots/dashboard-desktop-light.png" width="420" alt="Dashboard desktop, modo brillante" />
-  <img src="docs/screenshots/dashboard-desktop-dark.png" width="420" alt="Dashboard desktop, modo poco saturado" />
+  <img src="docs/screenshots/dashboard-desktop-light.png" width="420" alt="Inicio en desktop, modo claro" />
+  <img src="docs/screenshots/dashboard-desktop-dark.png" width="420" alt="Inicio en desktop, modo oscuro" />
 </p>
 
-La app tiene dos paletas elegibles con un botón ☀️/🌙 (respeta la preferencia del sistema y recuerda tu elección): un modo **brillante** (cálido, saturado) y uno **poco saturado** (frío, apagado) — ver [Temas visuales](#temas-visuales).
+La app tiene una estética **familiar y divertida** ("heladera familiar"): colores de imanes, tipografía redondeada, una casita como logo y avatares de colores para cada integrante. Trae modo claro (**Cocina soleada**) y oscuro (**Noche en casa**) con un botón ☀️/🌙 — ver [Temas visuales](#temas-visuales).
 
 ---
 
@@ -36,6 +36,18 @@ La app tiene dos paletas elegibles con un botón ☀️/🌙 (respeta la prefere
 12. [Documentación adicional](#documentación-adicional)
 
 ---
+
+## Probar la demo sin instalar nada
+
+`client/` tiene un build "demo" que mete **la app entera en una página estática**: el backend real (`backend/src`: rutas, middlewares, validaciones y services) corre dentro del navegador sobre [PGlite](https://pglite.dev/), un Postgres compilado a WebAssembly, con los mismos datos de ejemplo del seed. En la pantalla de login aparecen botones para entrar como Ana (líder), Juan o Sofía, y uno para reiniciar los datos.
+
+```bash
+cd client
+npm run build:demo     # genera client/dist-demo
+npm run preview:demo   # la sirve en http://localhost:4174
+```
+
+Los datos quedan guardados en el navegador (IndexedDB). Las piezas que dependen de Node (Express, JWT, `pg`, `crypto`) se cambian por equivalentes de navegador en `client/src/demo/` y `client/vite.demo.config.js`; el build normal de la app no incluye nada de esto.
 
 ## Requisitos previos
 
@@ -159,12 +171,21 @@ Después de `npm run db:seed`, todos los usuarios de ejemplo usan la contraseña
 
 ## Temas visuales
 
-El frontend tiene un estilo cálido, clean/minimalista con toques neobrutalistas moderados (bordes de 2px, sombras duras sin blur) y elementos gamificados (badges con íconos, barra de progreso en tareas con subtareas). Vienen dos paletas, elegibles con el botón ☀️/🌙 de la barra superior (mobile) o al pie del sidebar (desktop):
+El frontend usa una estética **"heladera familiar"**: la idea es que abrir la app se sienta como mirar la pizarra de la cocina, y que cualquier integrante (chicos incluidos) entienda de un vistazo qué hay que hacer.
 
-- **Brillante**: cálida y saturada — naranja, amarillo, teal, violeta, rojo.
-- **Poco saturado**: fría y apagada — navy, malva, coral, azul acero.
+- **Tipografía redondeada**: [Fredoka](https://fonts.google.com/specimen/Fredoka) para títulos y botones, [Nunito](https://fonts.google.com/specimen/Nunito) para el texto. Se instalan con npm (`@fontsource/*`) y quedan cacheadas por la PWA, así funcionan offline.
+- **Piezas "de juguete"**: tarjetas y botones con bordes redondeados y una sombra sólida hacia abajo que se "aprieta" al tocar.
+- **Colores de imanes**: coral, sol, menta, cielo, uva y rosa. Cada estado de tarea tiene su color e ícono (📝 Pendiente, 💪 En curso, 🎉 Completada, 🤔 No se pudo, 🚫 Cancelada, ⏰ Vencida) y cada prioridad una cinta lateral (🌿 Baja, ⭐ Media, 🔥 Alta).
+- **La familia a la vista**: cada integrante tiene un avatar con sus iniciales y un color fijo calculado a partir de su nombre.
+- **Pizarra de hoy**: el inicio saluda según la hora y muestra cuántas tareas del día van hechas, con una ilustración de la casa.
+- Los nombres de estados y prioridades son los mismos en filtros, formularios y etiquetas, para que no haya dudas. No hay puntos ni premios (la gamificación queda fuera del MVP según la spec): la diversión está sólo en lo visual.
 
-La elección se guarda en el navegador (`localStorage`) y, si no elegiste ninguna todavía, se usa la preferencia de tema del sistema operativo. Los dos temas están definidos como variables CSS en [`client/src/styles/global.css`](./client/src/styles/global.css) (`:root` y `:root[data-theme="dark"]`); cambiar colores de marca es tocar esas variables, no cada componente.
+Dos modos, elegibles con el botón ☀️/🌙 de la barra superior (mobile) o al pie del sidebar (desktop):
+
+- **Cocina soleada** (claro): papel crema punteado con colores vivos.
+- **Noche en casa** (oscuro): índigo profundo con luz cálida de velador.
+
+La elección se guarda en el navegador (`localStorage`) y, si no elegiste ninguna todavía, se usa la preferencia del sistema operativo. Todo está en variables CSS en [`client/src/styles/global.css`](./client/src/styles/global.css) (`:root` y `:root[data-theme="dark"]`); el logo y la ilustración viven en [`client/src/components/Logo.jsx`](./client/src/components/Logo.jsx).
 
 ## Scripts disponibles
 
